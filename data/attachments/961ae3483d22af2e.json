@@ -1,0 +1,104 @@
+[
+  {
+    "id": 12345,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": -6010
+  },
+  {
+    "id": 12456,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 2870.45
+  },
+  {
+    "id": 12567,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": -60
+  },
+  {
+    "id": 12678,
+    "customerId": 12212,
+    "type": "SAVINGS",
+    "balance": -350
+  },
+  {
+    "id": 12789,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": -50
+  },
+  {
+    "id": 12900,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 0
+  },
+  {
+    "id": 13011,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 100
+  },
+  {
+    "id": 13122,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 1100
+  },
+  {
+    "id": 13233,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 100
+  },
+  {
+    "id": 13344,
+    "customerId": 12212,
+    "type": "SAVINGS",
+    "balance": 1231.1
+  },
+  {
+    "id": 13566,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 100
+  },
+  {
+    "id": 13677,
+    "customerId": 12212,
+    "type": "SAVINGS",
+    "balance": 100
+  },
+  {
+    "id": 13788,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 100
+  },
+  {
+    "id": 14787,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 100
+  },
+  {
+    "id": 14898,
+    "customerId": 12212,
+    "type": "SAVINGS",
+    "balance": 100
+  },
+  {
+    "id": 15231,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 100
+  },
+  {
+    "id": 54321,
+    "customerId": 12212,
+    "type": "CHECKING",
+    "balance": 1351.12
+  }
+]

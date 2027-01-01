@@ -10,9 +10,11 @@ import { allure }                from 'allure-playwright';
 import { loadTransferScenarios } from '../../../utils/test-data-loader';
 
 test.describe('ParaBank — Fund Transfer', () => {
-  test.beforeEach(async ({ loginPage, dashboardPage }) => {
+  test.beforeEach(async ({ loginPage, dashboardPage, page }) => {
     await allure.epic('ParaBank Banking Application');
     await allure.feature('Fund Transfer');
+    // Gentle pacing so ParaBank's shared demo server does not throttle consecutive logins
+    await page.waitForTimeout(2000);
     await loginPage.goto();
     await loginPage.loginWithDefaults();
     await dashboardPage.expectLoggedIn();

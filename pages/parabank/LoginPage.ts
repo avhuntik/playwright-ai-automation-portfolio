@@ -29,25 +29,44 @@ export class LoginPage {
 
   /** Navigate to the ParaBank home/login page with retry for transient 429/slow responses. */
   async goto(): Promise<void> {
-    const maxAttempts = 3;
+    const logoutLink = this.page.locator('a[href*="logout"]').first();
+    const maxAttempts = 4;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      await this.page.goto(`${ENV.parabank.baseURL}/index.htm`, { waitUntil: 'domcontentloaded' });
+      const response = await this.page.goto(`${ENV.parabank.baseURL}/index.htm`, { waitUntil: 'domcontentloaded' });
+      const status = response?.status() ?? 200;
+
+      // If ParaBank rate-limited us, back off before reloading
+      if (status === 429 || status >= 500) {
+        if (attempt === maxAttempts) {
+          throw new Error(`ParaBank returned HTTP ${status} on /index.htm after ${maxAttempts} attempts`);
+        }
+        await this.page.waitForTimeout(attempt * 10_000);
+        continue;
+      }
+
       try {
-        await this.usernameInput.waitFor({ state: 'visible', timeout: 10_000 });
+        await Promise.race([
+          this.usernameInput.waitFor({ state: 'visible', timeout: 10_000 }),
+          logoutLink.waitFor({ state: 'visible', timeout: 10_000 })
+        ]);
         return;
       } catch (err) {
         if (attempt === maxAttempts) throw err;
-        await this.page.waitForTimeout(attempt * 5000);
+        await this.page.waitForTimeout(attempt * 8_000);
       }
     }
   }
 
   /**
-   * Fill and submit the login form.
+   * Fill and submit the login form (skips if already logged in).
    * @param username - ParaBank username
    * @param password - ParaBank password
    */
   async login(username: string, password: string): Promise<void> {
+    const logoutLink = this.page.locator('a[href*="logout"]').first();
+    if (await logoutLink.isVisible().catch(() => false)) {
+      return;
+    }
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginButton.click();

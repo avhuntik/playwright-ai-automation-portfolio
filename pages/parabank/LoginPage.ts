@@ -27,9 +27,19 @@ export class LoginPage {
     this.forgotLoginLink = page.locator('a[href*="lookup"]');
   }
 
-  /** Navigate to the ParaBank home/login page. */
+  /** Navigate to the ParaBank home/login page with retry for transient 429/slow responses. */
   async goto(): Promise<void> {
-    await this.page.goto(`${ENV.parabank.baseURL}/index.htm`);
+    const maxAttempts = 3;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      await this.page.goto(`${ENV.parabank.baseURL}/index.htm`, { waitUntil: 'domcontentloaded' });
+      try {
+        await this.usernameInput.waitFor({ state: 'visible', timeout: 10_000 });
+        return;
+      } catch (err) {
+        if (attempt === maxAttempts) throw err;
+        await this.page.waitForTimeout(attempt * 5000);
+      }
+    }
   }
 
   /**

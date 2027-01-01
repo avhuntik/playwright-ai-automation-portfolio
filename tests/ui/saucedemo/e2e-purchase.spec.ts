@@ -73,8 +73,7 @@ test.describe('SauceDemo — E2E Purchase Journey', () => {
 
       // ── Step 6: Review order summary ──────────────────────────────────────
       await test.step('Step 6: Review order summary on Step 2', async () => {
-        const itemCount = await checkoutPage.summaryItems.count();
-        expect(itemCount).toBe(2);
+        await expect(checkoutPage.summaryItems).toHaveCount(2);
         const total = await checkoutPage.getOrderTotal();
         expect(total).toBeGreaterThan(0);
       });

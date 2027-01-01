@@ -57,6 +57,10 @@ jobs:
           SAUCEDEMO_PASSWORD:     ${{ secrets.SAUCEDEMO_PASSWORD || 'secret_sauce' }}
           GEMINI_API_KEY:         ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Cool down before API tests (avoid ParaBank 429 rate limit)
+        if: always()
+        run: sleep 20
+
       - name: Run Playwright API tests
         if: always()
         run: npx playwright test tests/api --project=api
